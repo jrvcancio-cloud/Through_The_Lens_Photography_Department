@@ -1,0 +1,420 @@
+
+<html>
+<head>
+
+    <title>Screeve Photography Website | Home</title>
+
+    <style>
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #66535a;
+        }
+
+        /* HEADER */
+        header {
+            background: #f8dce3;
+            height: 90px;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 250px;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #66535a;
+            font-weight: bold;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #bd718a;
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 25px;
+            color: #bd718a;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 530px;
+            background: linear-gradient(120deg, #f8dce3, #fff5df);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            color: #bd718a;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* BUTTON */
+        .button {
+            display: inline-block;
+            background: #bd718a;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .button:hover {
+            background: #a85f78;
+            transform: translateY(-3px);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            color: #bd718a;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(189,113,138,0.15);
+        }
+
+        .card h3 {
+            color: #bd718a;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #f8dce3;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        /* MOBILE MENU */
+        @media (max-width: 900px) {
+
+            header {
+                height: 80px;
+                padding: 8px 5%;
+            }
+
+            .logo img {
+                width: 220px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #f8dce3;
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            section {
+                padding: 50px 7%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo img {
+                width: 190px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        <a href="index.html">
+            <img src="screeve-header-logo-black.png"
+            alt="Colegio de Sta. Rosa-Makati, Inc. Screeve Photography Department">
+        </a>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="heads.html">SCREEVE HEADS</a>
+        <a href="officers.html">MEET THE TEAM</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero">
+
+    <div class="hero-content">
+
+        <h1>Welcome to Our Organization</h1>
+
+        <p>
+            A picture is worth a thousand words, and we’re here to capture every single one.
+            We are the visual storytellers of the Screeve Photography Dept.—chasing the best angles,
+            freezing unforgettable campus moments, and bringing Colegio De Sta. Rosa's stories
+            to life one frame at a time.
+        </p>
+
+        <a href="about.html" class="button">DISCOVER MORE</a>
+
+    </div>
+
+</div>
+
+<!-- WHO WE ARE -->
+<section>
+
+    <h2 class="section-title">Who We Are</h2>
+
+    <p class="section-description">
+        The Screeve Photography Dept. enriches the creative life of students by giving them a structured space to
+        develop visual storytelling skills, connect with like-minded peers,
+        and produce work that extends well beyond the school. The benefits are both immediate and lasting:
+        students gain technical competence, creative confidence, and a collaborative mindset that shapes how they approach
+        challenges across every area of their studies and careers.
+
+        <br><br>
+
+        Our Photography Dept. typically run a mix of skill-building workshops, collaborative themed projects, documentary
+        assignments, and magazines. The specific mix varies, but most programmes cycle through activities that serve both beginners
+        and more experienced members throughout the academic year.
+    </p>
+
+    <div class="cards">
+
+        <!-- CARD 1 -->
+        <div class="card">
+
+            <h3>Our Core Responsibilities</h3>
+
+            <p>
+                <b><i>Event & Coverage:</i></b>
+                Photograph news, features, sports, and campus activities,
+                as well as structured school events and photo essays.
+            </p>
+
+            <br>
+
+            <p>
+                <b><i>Captioning & Context:</i></b>
+                Write accurate captions or cutlines that explain who, what,
+                when, where, and why without distorting the facts.
+            </p>
+
+            <br>
+
+            <p>
+                <b><i>Editing & Curation:</i></b>
+                Select strong frames, crop and adjust images carefully,
+                and coordinate with layout artists and section editors
+                for print or digital pages.
+            </p>
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+
+            <h3>Key Skills and Readiness</h3>
+
+            <p>
+                <b><i>Camera & Composition:</i></b>
+                Master exposure, focus, lighting, and framing
+                (such as the rule of thirds) across different
+                lighting and action conditions.
+            </p>
+
+            <br>
+
+            <p>
+                <b><i>Visual Storytelling:</i></b>
+                Pair wide context shots, medium interaction shots,
+                and close emotional details to tell complete stories.
+            </p>
+
+            <br>
+
+            <p>
+                <b><i>Publication & Press Prep:</i></b>
+                Online posts and school journalism events.
+            </p>
+
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+
+            <h3>Behind Every Frame: The People and Memories</h3>
+
+            <p>
+                The <b><i>Photography Department</i></b> is more than just a group of people behind the camera.
+                We are a team that captures moments, preserves memories, and tells stories through every photograph.
+                From the simplest candid shots to the biggest events, every picture holds a memory worth keeping.
+                Beyond the photos we take, we share laughter, experiences, and unforgettable moments with one another.
+                Together, we turn passing moments into lasting memories, reminding everyone that sometimes,
+                the best stories are the ones captured without words.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- THROUGH OUR LENS -->
+<section style="background:#fff5df;">
+
+    <h2 class="section-title">Through Our Lens</h2>
+
+    <p class="section-description">
+        Meet the people behind every frame and the stories behind every photograph.
+        Discover what inspires us, the moments we hold close, and the memories we create together.
+        Because every picture captures more than just a moment—it preserves a feeling,
+        a story, and a piece of time worth remembering.
+    </p>
+
+    <br><br>
+
+    <a href="SCREEVE-HEADS.html" class="button">
+        Meet the Minds Behind the Lens
+    </a>
+
+    <a href="officers.html" class="button">
+        Meet the People Behind the Frames
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 Screeve Photography Department. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    function toggleMenu() {
+        document.getElementById("navbar").classList.toggle("show");
+    }
+
+</script>
+
+</body>
+</html>

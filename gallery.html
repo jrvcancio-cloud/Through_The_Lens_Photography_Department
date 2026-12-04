@@ -1,0 +1,359 @@
+
+<html>
+<head>
+    <title>Our Gallery | Screeve Photography Department</title>
+
+    <style>
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf5;
+            color: #66535a;
+        }
+
+        /* HEADER */
+        header {
+            background: #f8dce3;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 90px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo img {
+            width: 250px;
+            max-width: 100%;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #66535a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #bd718a;
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #66535a;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 75px 20px 55px;
+            background: linear-gradient(135deg, #fff5df, #f8dce3);
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            color: #bd718a;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #66535a;
+        }
+
+        /* GALLERY */
+        .gallery-section {
+            padding: 45px 6% 75px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: Georgia, serif;
+            color: #bd718a;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #806d74;
+            font-size: 14px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            padding: 15px;
+            position: relative;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            transition:
+                transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+                filter 0.5s ease,
+                opacity 0.5s ease,
+                box-shadow 0.5s ease;
+        }
+
+        /* BLUR OTHER PHOTOS */
+        .gallery:hover img {
+            filter: blur(5px) brightness(0.55);
+            opacity: 0.65;
+            transform: scale(0.94);
+        }
+
+        /* ZOOM SELECTED PHOTO */
+        .gallery img:hover {
+            filter: blur(0) brightness(1);
+            opacity: 1;
+            transform: scale(1.16);
+            z-index: 10;
+            box-shadow:
+                0 20px 45px rgba(0,0,0,0.25),
+                0 0 20px rgba(189,113,138,0.2);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            inset: 0;
+            background: rgba(25, 18, 21, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 38px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #f8dce3;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+            color: #66535a;
+        }
+
+        /* TABLET AND MOBILE */
+        @media (max-width: 900px) {
+            header {
+                min-height: 80px;
+            }
+
+            .logo img {
+                width: 220px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #f8dce3;
+                padding: 20px;
+                gap: 18px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo img {
+                width: 190px;
+            }
+
+            .hero {
+                padding: 55px 20px 40px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .gallery-section {
+                padding: 35px 5% 55px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 5px;
+            }
+
+            .gallery img {
+                height: 250px;
+            }
+
+            /* Keep photos steady on touch screens */
+            .gallery:hover img,
+            .gallery img:hover {
+                filter: none;
+                opacity: 1;
+                transform: none;
+                box-shadow: none;
+            }
+
+            .lightbox img {
+                max-width: 100%;
+            }
+        }
+
+        @media (hover: none) {
+            .gallery:hover img,
+            .gallery img:hover {
+                filter: none;
+                opacity: 1;
+                transform: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="screeve-header-logo-black.png" alt="Screeve Photography Department">
+            </a>
+        </div>
+
+        <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+        <nav id="navigation">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="screeve-heads.html">HEADS</a>
+            <a href="officers.html">OFFICERS</a>
+            <a href="gallery.html" class="active">GALLERY</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>A Collection of Moments</h1>
+        <p>
+            Every photograph holds a memory, and every memory becomes part of our story. 
+            Explore the moments we've captured, the experiences we've shared, and the little details that make our journey unforgettable.
+        </p>
+    </section>
+
+    <section class="gallery-section">
+        <h2 class="section-title">Through the Lens</h2>
+        <p class="section-description">
+            From shared laughter and unforgettable events to the quiet moments in between, each photograph offers a glimpse into our journey. These are more than just pictures; 
+            they are pieces of time we've chosen to keep, memories we'll look back on, and stories told through our lens.
+        </p>
+
+        <div class="gallery">
+            <img src="photoa.png" alt="Gallery Photo 1" onclick="openImage(this.src)">
+            <img src="photob.png" alt="Gallery Photo 2" onclick="openImage(this.src)">
+            <img src="photoc.png" alt="Gallery Photo 3" onclick="openImage(this.src)">
+            <img src="photod.png" alt="Gallery Photo 4" onclick="openImage(this.src)">
+            <img src="photo (1).jpg" alt="Gallery Photo 5" onclick="openImage(this.src)">
+            <img src="photo (2).jpg" alt="Gallery Photo 6" onclick="openImage(this.src)">
+            <img src="photo (3).jpg" alt="Gallery Photo 6" onclick="openImage(this.src)">
+            <img src="photo (4).jpeg" alt="Gallery Photo 6" onclick="openImage(this.src)">
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="closeImage()">
+        <button class="close-button" onclick="closeImage()">×</button>
+        <img id="lightbox-image" src="" alt="Expanded gallery photo"
+             onclick="event.stopPropagation()">
+    </div>
+
+    <footer>
+        © 2026 Screeve Photography Department. All Rights Reserved.
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navigation").classList.toggle("show");
+        }
+
+        function openImage(source) {
+            document.getElementById("lightbox").style.display = "flex";
+            document.getElementById("lightbox-image").src = source;
+        }
+
+        function closeImage() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeImage();
+            }
+        });
+    </script>
+
+</body>
+</html>
