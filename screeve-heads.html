@@ -1,0 +1,579 @@
+<html>
+<head>
+
+    <title>Screeve Heads | Photography Department</title>
+
+    <style>
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #66535a;
+        }
+
+        /* HEADER */
+        header {
+            background: #f8dce3;
+            height: 90px;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 250px;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #66535a;
+            font-weight: bold;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #bd718a;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 25px;
+            color: #bd718a;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(120deg, #f8dce3, #fff5df);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            color: #bd718a;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* MAIN SECTION */
+        section {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            color: #bd718a;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* HEADS GRID */
+        .heads {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            align-items: start;
+        }
+
+        .head-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .head-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(189,113,138,0.13);
+        }
+
+        .head-card > img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f8dce3;
+        }
+
+        .head-card h2 {
+            color: #bd718a;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-family: Georgia, serif;
+            font-size: 23px;
+        }
+
+        .position {
+            color: #a85f78;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .head-description {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* PROFESSIONAL BACKGROUND */
+        .experience {
+            margin-top: 25px;
+            padding: 22px;
+            background: #fff5df;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .experience-heading {
+            color: #bd718a;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            text-align: center;
+            margin: 25px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9c6ce;
+        }
+
+        .experience-heading:first-child {
+            margin-top: 0;
+        }
+
+        .experience-item {
+            border-left: 3px solid #bd718a;
+            padding: 3px 0 18px 15px;
+            margin-left: 5px;
+        }
+
+        .experience-item:last-child {
+            padding-bottom: 5px;
+        }
+
+        .experience-item h4 {
+            color: #a85f78;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .experience-item .date {
+            font-size: 12px;
+            color: #99818a;
+            margin-bottom: 7px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .experience-item p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .achievement {
+            display: inline-block;
+            background: #f8dce3;
+            color: #a85f78;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* JONALYN PROFILE */
+        .simple-profile {
+            margin-top: 25px;
+            padding: 22px;
+            background: #fff5df;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .simple-profile h3 {
+            color: #bd718a;
+            font-family: Georgia, serif;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .simple-profile p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #f8dce3;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 900px) {
+
+            header {
+                height: 80px;
+                padding: 8px 5%;
+            }
+
+            .logo img {
+                width: 220px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #f8dce3;
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .heads {
+                grid-template-columns: 1fr;
+                max-width: 430px;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+
+            .head-card > img {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .logo img {
+                width: 190px;
+            }
+
+            .experience {
+                padding: 16px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        <a href="index.html">
+            <img src="screeve-header-logo-black.png"
+            alt="Colegio de Sta. Rosa-Makati, Inc. Screeve Photography Department">
+        </a>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navbar">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="screeve-heads.html">SCREEVE HEADS</a>
+        <a href="officers.html">MEET THE TEAM</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero">
+
+    <h1>Meet Our Screeve Heads</h1>
+
+    <p>
+        Get to know the individuals leading and managing
+        the different responsibilities of our publication.
+    </p>
+
+</div>
+
+<!-- LEADERSHIP SECTION -->
+<section>
+
+    <h2 class="section-title">Our Leadership</h2>
+
+    <p class="section-description">
+        Meet the people behind the work and dedication of our team.
+    </p>
+
+    <div class="heads">
+
+        <!-- MS. KAREN CLAIRE DAMIAS -->
+        <div class="head-card">
+
+            <img src="screeve-head1.jpg"
+            alt="Ms. Karen Claire Damias">
+
+            <h2>Ms. Karen Claire Damias</h2>
+
+            <div class="position">Editorial Adviser</div>
+
+            <p class="head-description">
+                As the Editorial Adviser of Screeve, Ms. Claire Damias
+                helps keep our school running smoothly while championing
+                creativity, discipline, and care in every classroom.
+                Through thoughtful decision-making, active presence
+                across school events, and a genuine commitment to
+                holistic education, her leadership helps turn challenges
+                into learning opportunities and everyday routines
+                into lasting milestones.
+            </p>
+
+            <!-- PROFESSIONAL BACKGROUND -->
+            <div class="experience">
+
+                <!-- WORK EXPERIENCE -->
+                <h3 class="experience-heading">Work Experience</h3>
+
+                <div class="experience-item">
+
+                    <h4>Faculty</h4>
+
+                    <div class="date">
+                        Colegio de Sta. Rosa Makati
+                        <br>
+                        June 2025 – Present
+                    </div>
+
+                </div>
+
+                <div class="experience-item">
+
+                    <h4>Faculty</h4>
+
+                    <div class="date">
+                        MCA Montessori School Inc.
+                        <br>
+                        July 2024 – November 2024
+                    </div>
+
+                </div>
+
+                <div class="experience-item">
+
+                    <h4>Learning Facilitator</h4>
+
+                    <div class="date">
+                        Tara, Basa! Tutoring Program
+                        <br>
+                        Department of Social Welfare and Development
+                        <br>
+                        August 2023 – November 2023
+                    </div>
+
+                </div>
+
+                <div class="experience-item">
+
+                    <h4>Volunteer Teacher</h4>
+
+                    <div class="date">
+                        Rizal Elementary School
+                        <br>
+                        National Learning Camp '23
+                        <br>
+                        July 2023 – August 2023
+                    </div>
+
+                </div>
+
+                <!-- EDUCATION -->
+                <h3 class="experience-heading">Education</h3>
+
+                <div class="experience-item">
+
+                    <h4>University of Makati</h4>
+
+                    <div class="date">
+                        Bachelor of Secondary Education,
+                        Major in English
+                        <br>
+                        2020 – 2024
+                    </div>
+
+                    <span class="achievement">
+                        MAGNA CUM LAUDE
+                    </span>
+
+                    <p style="margin-top:12px;">
+                        <b>Activities and Societies:</b>
+                        INGLES Club, Young Educators' Society,
+                        and PGA-UMak Inc.
+                    </p>
+
+                </div>
+
+                <!-- LICENSES AND CERTIFICATIONS -->
+                <h3 class="experience-heading">
+                    Licenses & Certifications
+                </h3>
+
+                <div class="experience-item">
+
+                    <h4>Licensed Professional Teacher</h4>
+
+                    <div class="date">
+                        Professional Regulation Commission
+                        <br>
+                        Issued March 2026 • Expires October 2029
+                    </div>
+
+                </div>
+
+                <div class="experience-item">
+
+                    <h4>Community Leader & Ambassador</h4>
+
+                    <div class="date">
+                        Issued November 2022
+                    </div>
+
+                </div>
+
+                <!-- ORGANIZATIONS -->
+                <h3 class="experience-heading">Organizations</h3>
+
+                <div class="experience-item">
+
+                    <h4>Global Harmonization Initiative</h4>
+
+                    <div class="date">
+                        Member • November 2023 – Present
+                    </div>
+
+                </div>
+
+                <div class="experience-item">
+
+                    <h4>
+                        Parent-Guardian Association of the
+                        University of Makati
+                    </h4>
+
+                    <div class="date">
+                        Scholar • July 2021 – January 2023
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MS. JONALYN MAE MONDANO -->
+        <div class="head-card">
+
+            <img src="screeve-head2.png" alt="Ms. Jonalyn Mae Mondano">
+
+            <h2>Ms. Jonalyn Mae Mondano</h2>
+
+            <div class="position">Assistant Moderator</div>
+
+            <p class="head-description">
+                As the Assistant Moderator of Screeve, Ms. Jonalyn
+                Mondano helps keep our school running smoothly while
+                championing creativity, discipline, and care in every
+                classroom. Through thoughtful decision-making, active
+                presence across school events, and a genuine commitment
+                to holistic education, her leadership helps turn
+                challenges into learning opportunities and everyday
+                routines into lasting milestones.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 Screeve Photography Department.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    function toggleMenu() {
+        document.getElementById("navbar").classList.toggle("show");
+    }
+
+</script>
+
+</body>
+</html>
